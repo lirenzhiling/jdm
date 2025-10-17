@@ -1,0 +1,99 @@
+@import "variables";
+
+
+@keyframes moveGradient {
+  0% {
+    background-position: 200% 0;   // 从右侧开始
+  }
+  100% {
+    background-position: -200% 0;  // 移动到左侧
+  }
+}
+
+.download{
+  display: flex;
+  justify-content: space-between;
+  height: 60px;
+  padding-left: 10px;
+  padding-top: 5px;
+  margin-bottom: 5px;
+  box-sizing: border-box;
+  background: url("../img/others/top_bg.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+
+
+  .left{
+    //flex: 1;
+    display: flex;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    img{
+      width: 40px;
+      height: 40px;
+      margin-right: 10px;
+    }
+    .tips{
+      display: inline-block; // 确保背景能正确应用
+      font-size: @smallFontSize;
+      font-weight: bold;
+
+      color: transparent;
+      background: linear-gradient(to right, #3e3e3e 0%, #3e3e3e 25%, #e00002 75%, #ebb90d 80%, #e00002 85%, #3e3e3e 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text; // Webkit 前缀
+      background-clip: text;
+      animation: moveGradient 6s infinite ease-in-out;
+    }
+  }
+  .right{
+    width: 110px;
+    position: relative;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    .openBtn{
+      height: 36px;
+      margin: 7px 10px;
+      padding-left: 13px;
+      border-radius: 6px;
+      line-height: 36px;
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+      background: linear-gradient(131deg, #ff2304 0%, #ff2304 75%, #ff00e5 100%);
+
+      position: relative;
+
+      &::after{
+        content: '';
+        width: 18px;
+        height: 18px;
+        display: block;
+        position: absolute;
+        top: 9px;
+        right: 8px;
+        background: url("../img/icon/icon-right.png");
+        background-size: contain;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 320px) {
+  .download{
+    .left{
+      img{
+        display: none;
+      }
+    }
+    .right {
+      width: 110px;
+      .openBtn{
+        width: 77px;
+      }
+    }
+  }
+}

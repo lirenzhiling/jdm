@@ -1,0 +1,25 @@
+@media screen and (max-width: 640px) {
+  .tabbar .item .btn img {
+    height: 13.33333vw;
+  }
+}
+
+.tabbar {
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  //height: calc(env(safe-area-inset-bottom) + 50px);//底部安全区域控制
+  box-shadow: 0 0 10px 0 hsla(0, 6%, 58%, .6);
+  z-index: 9999;
+
+  .item{
+    flex: 1;
+    text-align: center;
+    img{
+      height: 50px;
+    }
+  }
+}
